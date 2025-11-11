@@ -12,12 +12,20 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id('user_id');
+            $table->id('user_id')->unique();
             $table->string('username');
             $table->string('email')->unique();
             $table->string('password_hash');
             $table->string('profile_info')->nullable();
             $table->enum('user_role', ['admin', 'member'])->default('member');
+            $table->string('fullname')->nullable();
+            $table->string('angkatan')->nullable();
+            $table->string('linkedin')->nullable();
+            $table->string('instagram')->nullable();    
+            $table->string('phone_number')->nullable();
+            $table->string('address')->nullable();
+            $table->string('nim')->nullable();
+            $table->string('profile_picture')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
